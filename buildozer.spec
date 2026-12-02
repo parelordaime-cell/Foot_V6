@@ -4,7 +4,7 @@ package.name = footv6
 package.domain = org.pja
 source.dir = .
 source.include_exts = py,pem,json
-version = 6.1
+version = 6.2
 requirements = python3,kivy==2.3.0,openssl,certifi,urllib3
 orientation = portrait
 android.permissions = INTERNET,ACCESS_NETWORK_STATE
