@@ -15,6 +15,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Restaurer keystore de signature
+        if: env.ANDROID_DEBUG_KEYSTORE_B64 != ''
+        env:
+          ANDROID_DEBUG_KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          mkdir -p ~/.android
+          echo "$ANDROID_DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
       - name: Dependances
         run: |
           sudo apt-get update
